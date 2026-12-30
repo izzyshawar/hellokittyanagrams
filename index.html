@@ -247,7 +247,13 @@ button:disabled {
 
   <div id="play" class="hide">
 
-    <h2 id="time">60s</h2>
+<h2 id="time">60s</h2>
+
+<div id="scoreDisplay">
+  🎀 Your Score: <span id="scoreValue">0</span>
+</div>
+
+<p id="feedback">Let's play! 💗</p>
 
     <p class="subtitle">Make as many words as you can!</p>
 
@@ -256,9 +262,10 @@ button:disabled {
     <div id="tiles"></div>
 
     <div style="margin-top:15px">
-      <button id="clear">Clear ♡</button>
-      <button id="shuffle">Shuffle 🎀</button>
-      <button id="enter">Enter 💗</button>
+<button id="undo">✕ Undo</button>
+<button id="clear">Clear ♡</button>
+<button id="shuffle">Shuffle 🎀</button>
+<button id="enter">Enter 💗</button>
     </div>
 
     <p id="found"></p>
