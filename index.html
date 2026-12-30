@@ -1,0 +1,659 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Hello Kitty Anagrams">
+<title>🎀 Hello Kitty Anagrams 🎀</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap');
+
+:root {
+  --pink: #ff85b3;
+  --dark-pink: #e94d91;
+  --light-pink: #ffe4ef;
+  --baby-pink: #fff3f8;
+  --white: #ffffff;
+  --red: #f45b79;
+  --text: #8e4566;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: max(25px, env(safe-area-inset-top)) 16px;
+  font-family: 'Nunito', sans-serif;
+  background: linear-gradient(145deg, #ffe5f0, #ffc8df, #fff0f6);
+  color: var(--text);
+  text-align: center;
+  min-height: 100vh;
+  touch-action: manipulation;
+}
+
+body::before {
+  content: "♡       🎀       ♡       🎀       ♡";
+  display: block;
+  font-size: 22px;
+  letter-spacing: 12px;
+  margin-bottom: 12px;
+  color: var(--dark-pink);
+}
+
+h1 {
+  font-size: clamp(32px, 8vw, 48px);
+  color: var(--dark-pink);
+  font-weight: 900;
+  text-shadow: 2px 3px 0 white;
+  margin: 10px 0;
+}
+
+h2 {
+  color: var(--dark-pink);
+}
+
+h3 {
+  color: var(--dark-pink);
+}
+
+.subtitle {
+  color: #b76b8d;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+#menu, #room {
+  max-width: 430px;
+  margin: 25px auto;
+  padding: 25px 18px;
+  background: rgba(255,255,255,.82);
+  border: 3px solid white;
+  border-radius: 28px;
+  box-shadow: 0 8px 25px rgba(220, 91, 147, .15);
+}
+
+input, button {
+  font-family: 'Nunito', sans-serif;
+  font-size: 17px;
+  padding: 13px;
+  margin: 7px 3px;
+  border-radius: 15px;
+  border: 2px solid #ffc0d9;
+}
+
+input {
+  width: 90%;
+  background: #fff8fb;
+  color: var(--text);
+  outline: none;
+  text-align: center;
+  font-weight: 700;
+}
+
+input:focus {
+  border-color: var(--dark-pink);
+}
+
+input::placeholder {
+  color: #d99ab5;
+}
+
+button {
+  background: linear-gradient(135deg, #ff9fc5, #ff70a9);
+  color: white;
+  font-weight: 900;
+  cursor: pointer;
+  border: 2px solid white;
+  box-shadow: 0 4px 0 #e85d97;
+  transition: transform .1s, opacity .1s;
+}
+
+button:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 #e85d97;
+}
+
+button:disabled {
+  opacity: .25;
+  cursor: default;
+  box-shadow: none;
+}
+
+#word {
+  font-size: 35px;
+  min-height: 52px;
+  letter-spacing: 5px;
+  color: #e94d91;
+  font-weight: 900;
+  background: #fff1f7;
+  border-radius: 18px;
+  padding: 10px;
+  margin: 15px 0;
+  border: 2px dashed #ffacd0;
+  overflow-wrap: anywhere;
+}
+
+.tile {
+  width: 48px;
+  height: 55px;
+  padding: 0;
+  margin: 4px;
+  font-size: 27px;
+  color: #d94d8c;
+  background: linear-gradient(145deg, white, #ffe8f2);
+  border: 2px solid #ffacd0;
+  border-radius: 13px;
+  box-shadow: 0 4px 0 #f5b0cd;
+}
+
+.tile:disabled {
+  opacity: .25;
+  box-shadow: none;
+}
+
+#time {
+  font-size: 30px;
+  background: #ffe5f0;
+  border-radius: 20px;
+  padding: 10px;
+  border: 2px solid #ffb4d2;
+}
+
+#scores {
+  background: #fff2f8;
+  border: 2px solid #ffd0e3;
+  border-radius: 20px;
+  padding: 10px;
+  font-weight: 800;
+}
+
+#scores p {
+  margin: 8px;
+  padding: 8px;
+  background: white;
+  border-radius: 12px;
+}
+
+#found {
+  color: #d94d8c;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+
+#msg {
+  color: #b44f7e;
+  font-weight: 800;
+  margin: 20px auto;
+  max-width: 400px;
+}
+
+.hide {
+  display: none !important;
+}
+
+.footer {
+  margin-top: 25px;
+  color: #c16b91;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.bow {
+  font-size: 48px;
+  margin: 0;
+  line-height: 1;
+}
+
+.small-bow {
+  font-size: 23px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="bow">🎀</div>
+<h1>Hello Kitty Anagrams</h1>
+<p class="subtitle">♡ Make words, collect points & have fun! ♡</p>
+
+<div id="menu">
+  <h2>Welcome, cutie! 💗</h2>
+
+  <input id="name" placeholder="Your name" maxlength="12">
+  <br>
+
+  <button id="create">🎀 Create Game</button>
+  <br>
+
+  <p>♡ OR JOIN YOUR FRIENDS ♡</p>
+
+  <input id="code" placeholder="Room code" maxlength="5" autocapitalize="characters">
+  <button id="join">Join 💕</button>
+</div>
+
+<div id="room" class="hide">
+
+  <h2 id="roomCode"></h2>
+
+  <p class="subtitle">Let's play! ♡</p>
+
+  <button id="start" class="hide">🎀 Start Round</button>
+
+  <div id="play" class="hide">
+
+    <h2 id="time">60s</h2>
+
+    <p class="subtitle">Make as many words as you can!</p>
+
+    <div id="word"></div>
+
+    <div id="tiles"></div>
+
+    <div style="margin-top:15px">
+      <button id="clear">Clear ♡</button>
+      <button id="shuffle">Shuffle 🎀</button>
+      <button id="enter">Enter 💗</button>
+    </div>
+
+    <p id="found"></p>
+
+  </div>
+
+  <h3>🏆 Scoreboard 🏆</h3>
+  <div id="scores"></div>
+
+</div>
+
+<p id="msg">Loading words… 💗</p>
+
+<div class="footer">
+  Made with ♡ and a little bit of magic 🎀
+</div>
+
+<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+
+<script>
+
+const $ = id => document.getElementById(id);
+
+const BASES = [
+  "PLANET","GARDEN","STREAM","MASTER","SILENT",
+  "ORANGE","CASTLE","DANGER","PRIEST","THREAD",
+  "SPIDER","CAMPER","LISTEN","BREATH","POINTS",
+  "MARBLE","PIRATE","STABLE","RESCUE","DEALER",
+  "HEARTS","PALEST","SPRING","WINTER","BASKET","FOREST"
+];
+
+const PREFIX = "anagram6-game-";
+
+let words, peer, hostConn, isHost = false, conns = [], players = {};
+let found = new Set(), picked = [], letters = [], score = 0, timer, playing = false;
+
+fetch("https://raw.githubusercontent.com/dolph/dictionary/master/enable1.txt")
+  .then(r => {
+    if (!r.ok) throw 0;
+    return r.text();
+  })
+  .then(t => {
+    words = new Set(t.toUpperCase().split(/\s+/));
+    say("Ready to play! 🎀");
+  })
+  .catch(() => say("Couldn't load the word list. Refresh to retry. 💗"));
+
+function say(t) {
+  $("msg").textContent = t;
+}
+
+function ready() {
+  if (!words) {
+    say("Still loading words… 💗");
+    return false;
+  }
+
+  if (!$("name").value.trim()) {
+    say("Enter your name first! 🎀");
+    return false;
+  }
+
+  return true;
+}
+
+function enterRoom(code) {
+  $("menu").className = "hide";
+  $("room").className = "";
+  $("roomCode").textContent = "🎀 Room: " + code;
+}
+
+function showScores() {
+  $("scores").textContent = "";
+
+  Object.values(players)
+    .sort((a,b) => b.score - a.score)
+    .forEach(p => {
+      const d = document.createElement("p");
+      d.textContent = "♡ " + p.name + ": " + p.score + " pts ♡";
+      $("scores").appendChild(d);
+    });
+}
+
+function broadcast(m) {
+  conns.forEach(c => c.open && c.send(m));
+}
+
+function sync() {
+  broadcast({type:"players", players});
+  showScores();
+}
+
+$("create").onclick = () => {
+
+  if (!ready()) return;
+
+  const code = Math.random().toString(36)
+    .slice(2,7).toUpperCase().padEnd(5,"X");
+
+  say("Creating your game… 🎀");
+
+  peer = new Peer(PREFIX + code);
+
+  peer.on("error", e => say("Connection problem: " + e.type));
+
+  peer.on("open", () => {
+
+    isHost = true;
+
+    players.host = {
+      name: $("name").value.trim(),
+      score: 0
+    };
+
+    enterRoom(code);
+
+    $("start").className = "";
+
+    say("Share your room code with your friends! 💗");
+
+    showScores();
+
+  });
+
+  peer.on("connection", c => {
+
+    conns.push(c);
+
+    c.on("data", m => {
+
+      if (m.type === "hello")
+        players[c.peer] = {name:m.name, score:0};
+
+      if (m.type === "score" && players[c.peer])
+        players[c.peer].score = m.score;
+
+      sync();
+
+    });
+
+    c.on("close", () => {
+
+      delete players[c.peer];
+
+      conns = conns.filter(x => x !== c);
+
+      sync();
+
+    });
+
+  });
+
+};
+
+$("join").onclick = () => {
+
+  if (!ready()) return;
+
+  const code = $("code").value.trim().toUpperCase();
+
+  if (!code) {
+    say("Enter a room code! 💕");
+    return;
+  }
+
+  say("Joining game… 🎀");
+
+  peer = new Peer();
+
+  peer.on("error", e => say("Couldn't connect: " + e.type));
+
+  peer.on("open", () => {
+
+    hostConn = peer.connect(PREFIX + code, {reliable:true});
+
+    hostConn.on("open", () => {
+
+      enterRoom(code);
+
+      say("Waiting for the host to start… 💗");
+
+      hostConn.send({
+        type:"hello",
+        name:$("name").value.trim()
+      });
+
+    });
+
+    hostConn.on("data", m => {
+
+      if (m.type === "players") {
+        players = m.players;
+        showScores();
+      }
+
+      if (m.type === "round")
+        startRound(m.letters);
+
+    });
+
+    hostConn.on("close", () =>
+      say("Host disconnected. Refresh to start again.")
+    );
+
+  });
+
+};
+
+$("start").onclick = () => {
+
+  const base = BASES[Math.floor(Math.random() * BASES.length)];
+
+  const mixed = shuffle(base.split(""));
+
+  Object.values(players).forEach(p => p.score = 0);
+
+  sync();
+
+  broadcast({type:"round", letters:mixed});
+
+  startRound(mixed);
+
+};
+
+function shuffle(a) {
+
+  for (let i = a.length - 1; i > 0; i--) {
+
+    const j = Math.floor(Math.random() * (i + 1));
+
+    [a[i], a[j]] = [a[j], a[i]];
+
+  }
+
+  return a;
+
+}
+
+function startRound(l) {
+
+  clearInterval(timer);
+
+  letters = [...l];
+
+  picked = [];
+
+  found = new Set();
+
+  score = 0;
+
+  playing = true;
+
+  $("play").className = "";
+
+  $("start").className = "hide";
+
+  $("found").textContent = "";
+
+  say("GO GO GO! 💗");
+
+  draw();
+
+  const end = Date.now() + 60000;
+
+  const tick = () => {
+
+    const left = Math.max(0, Math.ceil((end - Date.now()) / 1000));
+
+    $("time").textContent = "⏰ " + left + "s";
+
+    if (!left) {
+
+      clearInterval(timer);
+
+      playing = false;
+
+      picked = [];
+
+      draw();
+
+      say("Time's up! Great job! 🎀");
+
+      if (isHost)
+        $("start").className = "";
+
+    }
+
+  };
+
+  tick();
+
+  timer = setInterval(tick, 250);
+
+}
+
+function draw() {
+
+  $("tiles").textContent = "";
+
+  letters.forEach((ch, i) => {
+
+    const b = document.createElement("button");
+
+    b.className = "tile";
+
+    b.textContent = ch;
+
+    b.disabled = !playing || picked.includes(i);
+
+    b.onclick = () => {
+
+      picked.push(i);
+
+      draw();
+
+    };
+
+    $("tiles").appendChild(b);
+
+  });
+
+  $("word").textContent = picked.map(i => letters[i]).join("");
+
+}
+
+$("clear").onclick = () => {
+
+  picked = [];
+
+  draw();
+
+};
+
+$("shuffle").onclick = () => {
+
+  picked = [];
+
+  shuffle(letters);
+
+  draw();
+
+};
+
+$("enter").onclick = () => {
+
+  if (!playing) return;
+
+  const w = picked.map(i => letters[i]).join("");
+
+  picked = [];
+
+  draw();
+
+  if (w.length < 3)
+    return say("Too short! Try again 💗");
+
+  if (found.has(w))
+    return say("Already found! 🎀");
+
+  if (!words.has(w))
+    return say("Not a word! Try another 💕");
+
+  found.add(w);
+
+  const pts = {
+    3:100,
+    4:400,
+    5:1200,
+    6:2000
+  }[w.length];
+
+  score += pts;
+
+  say("+" + pts + " points! Amazing! 🎀");
+
+  $("found").textContent = "♡ " + [...found].join(" · ") + " ♡";
+
+  if (isHost) {
+
+    players.host.score = score;
+
+    sync();
+
+  } else {
+
+    hostConn.send({
+      type:"score",
+      score
+    });
+
+  }
+
+};
+
+</script>
+
+</body>
+</html>
